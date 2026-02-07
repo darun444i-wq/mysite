@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Stars App</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body { font-family: sans-serif; text-align: center; background: #111; color: #fff; }
+h1 { margin-top: 20px; }
+button { margin: 10px; padding: 12px 24px; font-size: 18px; border-radius: 12px; cursor: pointer; background: #facc15; border: none; }
+button:hover { background: #f59e0b; }
+</style>
+</head>
+<body>
+
+<h1>Баланс: <span id="balance">0</span> ⭐</h1>
+
+<!-- Кнопки прямо в приложении -->
+<button onclick="buyStars(10)">Купить 10 ⭐</button>
+<button onclick="buyStars(50)">Купить 50 ⭐</button>
+<button onclick="buyStars(100)">Купить 100 ⭐</button>
+
+<script>
+let tg = window.Telegram.WebApp;
+tg.expand();
+
+// Временный баланс прямо в приложении
+let balance = 0;
+document.getElementById('balance').innerText = balance;
+
+// Функция покупки
+function buyStars(amount){
+    // Здесь можно отправлять данные боту или серверу
+    // Для простоты пока увеличиваем прямо в WebApp
+    balance += amount;
+    document.getElementById('balance').innerText = balance;
+    
+    // Можно добавить анимацию или уведомление
+    alert(`✅ Начислено ${amount} ⭐!\nБаланс: ${balance} ⭐`);
+}
+</script>
+
+</body>
+</html>
